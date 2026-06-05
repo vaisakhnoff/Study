@@ -1,0 +1,47 @@
+.footer {
+    padding: 30px 4% 30px 6%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.footer-icons {
+    display: flex;
+    gap: 20px;
+    margin: 40px 0;
+}
+
+.footer-icons img {
+    width: 30px;
+    cursor: pointer;
+}
+
+.footer ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.footer ul li {
+    font-size: 14px;
+    color: #808080;
+    cursor: pointer;
+}
+
+.footer ul li:hover {
+    text-decoration: underline;
+}
+
+.copyright-text {
+    color: #808080;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* Responsive adjustment for tablets and phones */
+@media (max-width: 800px) {
+    .footer ul {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

@@ -1,0 +1,265 @@
+/* --- 1. Global & Theme Setup --- */
+:root {
+  --primary-color: #4a90e2;
+  --success-color: #28a745;
+  --danger-color: #dc3545;
+  --warning-color: #ffc107;
+  --light-color: #f8f9fa;
+  --dark-color: #343a40;
+  --text-color: #212529;
+  --border-color: #dee2e6;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --border-radius: 8px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--light-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
+/* --- 2. Main List Container --- */
+.to-do-list {
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+
+.to-do-list h1 {
+  text-align: center;
+  color: var(--dark-color);
+  margin-top: 0;
+  margin-bottom: 24px;
+  font-size: 2.25rem;
+}
+
+/* --- 3. Input & Add Button --- */
+.to-do-list > div:first-of-type {
+  display: flex;
+  margin-bottom: 24px;
+  gap: 10px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.25);
+}
+
+/* --- 4. General Button Styling --- */
+button {
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+button:hover {
+  filter: brightness(90%);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.add-button {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* --- 5. Task List (Ordered List) --- */
+.to-do-list ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: task-counter; /* Creates a counter for the list */
+}
+
+/* --- 6. Task Item (List Item) --- */
+.to-do-list li {
+  display: flex;
+  flex-wrap: wrap; /* Key for responsiveness */
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  margin-bottom: 12px;
+  counter-increment: task-counter; /* Increments the counter for each li */
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.to-do-list li:hover {
+  background-color: #fdfdfd;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Custom list number */
+.to-do-list li::before {
+  content: counter(task-counter);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  background-color: rgba(74, 144, 226, 0.1);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 6px;
+}
+
+/* --- 7. Task Item Content --- */
+.text {
+  flex: 1 1 200px; /* Grow, shrink, base width */
+  font-size: 1.05rem;
+  word-break: break-all;
+  padding-right: 10px;
+}
+
+/* Completed task styling */
+.text[style*="line-through"] {
+  color: #6c757d;
+  opacity: 0.8;
+}
+
+/* Edit mode input */
+.to-do-list li input[type="text"] {
+  flex: 1 1 200px;
+  padding: 8px 12px;
+  font-size: 1rem;
+}
+
+/* --- 8. Task Item Buttons --- */
+.to-do-list li button {
+  padding: 6px 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Done / Save Button */
+.to-do-list li button:first-of-type {
+  background-color: var(--success-color);
+  color: white;
+}
+
+/* Undo Button (based on text) */
+.to-do-list li button:first-of-type:not(.edit-button) {
+  background-color: var(--success-color);
+  color: white;
+}
+.to-do-list li button:first-of-type:not(.edit-button):not(.delete-button) {
+  background-color: var(--success-color);
+  color: white;
+}
+/* A bit of a hack since 'Undo' has no class */
+.to-do-list li button:first-of-type[style*="gray"] {
+  background-color: #6c757d;
+}
+
+/* Edit Button */
+.edit-button {
+  background-color: var(--warning-color);
+  color: var(--dark-color);
+}
+
+/* Delete Button */
+.delete-button {
+  background-color: var(--danger-color);
+  color: white;
+}
+
+/* Move Buttons */
+.move-button {
+  background-color: #6c757d;
+  color: white;
+}
+
+/* Cancel Button (in edit mode) */
+.to-do-list li input[type="text"] + button + button {
+  background-color: #6c757d;
+  color: white;
+}
+
+/* --- 9. Responsiveness --- */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  .to-do-list {
+    padding: 16px;
+    margin: 10px auto;
+  }
+
+  .to-do-list h1 {
+    font-size: 1.75rem;
+    margin-bottom: 16px;
+  }
+
+  /* Stack input and button on small screens */
+  .to-do-list > div:first-of-type {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .add-button {
+    width: 100%;
+  }
+
+  /* Make list item buttons wrap more gracefully */
+  .to-do-list li {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .to-do-list li::before {
+    margin-bottom: 4px;
+    align-self: flex-start;
+  }
+
+  /* Make text take full width if buttons wrap */
+  .text {
+    flex-basis: 100%;
+    margin-left: 38px; /* Align with text, accommodating the counter */
+    margin-top: -30px; /* Pull it up next to the counter */
+    margin-bottom: 8px; /* Add space before wrapped buttons */
+  }
+
+  /* In edit mode, stack input and buttons */
+  .to-do-list li input[type="text"] {
+    flex-basis: 100%;
+    margin-left: 38px;
+    margin-top: -30px;
+    margin-bottom: 8px;
+  }
+}

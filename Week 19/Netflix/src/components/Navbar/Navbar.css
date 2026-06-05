@@ -1,0 +1,164 @@
+:root { --nav-height: 70px; }
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-height);
+    padding: 12px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: #e5e5e5;
+    background-image: linear-gradient(180deg, rgba(0,0,0,0.85) 10%, transparent);
+    z-index: 1000;
+    transition: 0.5s;
+}
+
+
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.navbar-left img {
+    width: 90px;
+}
+
+.navbar-left ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.navbar-left ul li {
+    cursor: pointer;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar-right .icons {
+    width: 20px;
+    cursor: pointer;
+}
+
+.navbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    position: relative;
+}
+
+.navbar-profile .profile {
+    border-radius: 4px; 
+    width: 35px;
+}
+
+
+.navbar .dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: max-content;
+    background: #191919;
+    padding: 18px 25px;
+    border-radius: 4px;
+    text-decoration: underline;
+    z-index: 1;
+    display: none;
+}
+
+.navbar .dropdown p {
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.navbar-profile:hover .dropdown {
+    display: block;
+}
+
+.nav-dark{
+    background: #191919;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #b3b3b3;
+}
+
+/* Hamburger button (hidden on large screens) */
+.hamburger{
+    display:none;
+    background: transparent;
+    border: none;
+    padding: 8px;
+    gap:6px;
+    flex-direction: column;
+    cursor: pointer;
+}
+.hamburger span{
+    display:block;
+    width:22px;
+    height:2px;
+    background:#e5e5e5;
+    border-radius:2px;
+}
+
+/* Mobile nav dropdown (only for navbar-left items) */
+.mobile-nav{
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    background: #0b0b0b;
+    z-index: 1500;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    padding: 12px 6%;
+}
+.mobile-nav ul{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.mobile-nav a,
+.mobile-nav a:visited{
+    color: #e5e5e5;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Responsive adjustments */
+@media (max-width: 800px) {
+    .navbar-left ul {
+        display: none;
+    }
+    .navbar-left {
+        gap: 12px;
+    }
+    .navbar {
+        padding: 20px 4%;
+    }
+
+    /* show hamburger on small screens */
+    .hamburger{
+        display:flex;
+        align-items:center;
+    }
+}

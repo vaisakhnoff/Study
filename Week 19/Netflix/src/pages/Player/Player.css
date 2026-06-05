@@ -1,0 +1,48 @@
+.player {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background-color: black;
+}
+
+/* Back Button Overlay */
+.player img {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 50px;
+    cursor: pointer;
+    z-index: 1;
+}
+
+/* Video Iframe */
+.player iframe {
+    border-radius: 10px;
+}
+
+/* Bottom Info Panel */
+.player-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+    margin-top: 15px;
+}
+
+.player-info p {
+    font-size: 18px;
+    color: #e5e5e5;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 800px) {
+    .player img {
+        width: 35px;
+    }
+    .player-info p {
+        font-size: 14px;
+    }
+}

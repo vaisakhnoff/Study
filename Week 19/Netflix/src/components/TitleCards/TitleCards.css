@@ -1,0 +1,55 @@
+.title-cards {
+    margin-top: 50px;
+    margin-bottom: 30px;
+}
+
+.title-cards h2 {
+    margin-bottom: 20px;
+}
+
+.card-list {
+    display: flex;
+    gap: 10px;
+    overflow-x: scroll;
+}
+
+/* Hiding the scrollbar for a clean look */
+.card-list::-webkit-scrollbar {
+    display: none;
+}
+
+.card {
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+}
+
+.card img {
+    width: 240px; /* Standard Netflix card width in the tutorial */
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.card p {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Hover effect: Subtle zoom on the movie card */
+.card:hover img {
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+
+/* Responsiveness for smaller screens */
+@media (max-width: 500px) {
+    .card img {
+        width: 180px;
+    }
+    .title-cards h2 {
+        font-size: 18px;
+    }
+}
